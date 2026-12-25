@@ -156,6 +156,15 @@ The web application is available at `http://nanahoshi-dev.localhost:7332` and th
 `http://nanahoshi-dev.localhost:7333` with the development settings above. A fresh installation opens
 the setup at `/setup`; the account created there becomes the instance administrator.
 
+## License
+
+Copyright (C) 2026 Natsume-197 and contributors.
+
+Nanahoshi is free software under the [GNU Affero General Public License, version 3](LICENSE),
+with an [additional permission](LICENSE-EXCEPTION.md) for the library that opens CBR and
+CB7 comics. If you change it and let others use your version, also over a network, you
+have to offer them its source code.
+
 ## Contribution and attribution
 
 <table>

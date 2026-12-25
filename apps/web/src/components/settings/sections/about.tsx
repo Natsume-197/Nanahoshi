@@ -15,7 +15,7 @@ import { m } from "@/paraglide/messages";
 const PROJECT_URL = "https://github.com/Natsume-197/Nanahoshi";
 const RELEASES_URL = `${PROJECT_URL}/releases`;
 const ISSUES_URL = `${PROJECT_URL}/issues/new`;
-const LICENSE_URL = `${PROJECT_URL}/blob/main/LICENSE`;
+const LICENSE_URL = `${PROJECT_URL}/blob/master/LICENSE`;
 const release = import.meta.env.VITE_NANAHOSHI_RELEASE;
 const commit = import.meta.env.VITE_NANAHOSHI_COMMIT;
 
@@ -130,7 +130,7 @@ export function AboutSettings() {
 								rel="noreferrer"
 								className="inline-flex items-center gap-1 hover:underline"
 							>
-								PolyForm Shield 1.0.0
+								AGPL-3.0
 								<ArrowSquareOut className="size-3.5 text-muted-foreground" />
 							</a>
 						}
