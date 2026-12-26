@@ -3,7 +3,7 @@ import {
 	ebookMediaType,
 	isSupportedEbookFormat,
 	type SupportedEbookFormat,
-} from "@nanahoshi/ebook-parser/formats";
+} from "nanahoshi-reader/parser/formats";
 
 export type LibraryMediaType = "ebook" | "audiobook";
 

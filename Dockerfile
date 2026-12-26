@@ -20,7 +20,6 @@ COPY packages/api/package.json packages/api/
 COPY packages/auth/package.json packages/auth/
 COPY packages/config/package.json packages/config/
 COPY packages/db/package.json packages/db/
-COPY packages/ebook-parser/package.json packages/ebook-parser/
 COPY packages/env/package.json packages/env/
 COPY packages/reader/package.json packages/reader/
 COPY packages/reader-bridge/package.json packages/reader-bridge/
@@ -199,7 +198,6 @@ COPY --from=server-build /app/apps/server/package.json ./package.json
 COPY --from=server-build /app/packages/db/src/migrations ./dist/migrations
 COPY --from=production-deps /app/node_modules /app/node_modules
 COPY --from=production-deps /app/apps/server/node_modules ./node_modules
-RUN ln -s /app/node_modules/.bun/node_modules/@embedpdf /app/node_modules/@embedpdf
 # Loads the native onnxruntime binding the way the bundled worker resolves it.
 RUN cd dist && bun -e 'await import("@huggingface/transformers")'
 COPY --from=calibre /opt/calibre /opt/calibre

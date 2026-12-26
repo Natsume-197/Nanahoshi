@@ -1,4 +1,4 @@
-import { usePresenceIdle } from "@nanahoshi/reader/presence/use-presence-idle";
+import { usePresenceIdle } from "@nanahoshi/reader";
 import { Button } from "@nanahoshi/ui/components/button";
 import { useIsomorphicLayoutEffect } from "@nanahoshi/ui/hooks/use-isomorphic-layout-effect";
 import { useMountEffect } from "@nanahoshi/ui/hooks/use-mount-effect";
@@ -11,6 +11,10 @@ import {
 	useRouterState,
 } from "@tanstack/react-router";
 import {
+	useAudioPlayerBook,
+	useAudioPlayerExpanded,
+} from "nanahoshi-reader/modules/player";
+import {
 	type CSSProperties,
 	type RefObject,
 	useCallback,
@@ -18,7 +22,7 @@ import {
 	useState,
 } from "react";
 import { AnnouncementBar } from "@/components/announcements/announcement-bar";
-import { isPlayerHiddenRoute } from "@/components/audio-player/player-host";
+import { isPlayerHiddenRoute } from "@/components/audio-player/player-route-visibility";
 import { CreateMenu } from "@/components/dashboard/create-menu";
 import { DashboardAppRail } from "@/components/dashboard/dashboard-app-rail";
 import { DashboardHeaderSearch } from "@/components/dashboard/dashboard-header-search";
@@ -37,10 +41,6 @@ import {
 	NotificationBell,
 	NotificationRail,
 } from "@/components/notifications/notification-bell";
-import {
-	useAudioPlayerBook,
-	useAudioPlayerExpanded,
-} from "@/context/audio-player-context";
 import { UpdateBar } from "@/features/updates/update-bar";
 import { WhatsNewOnUpdate } from "@/features/updates/whats-new-dialog";
 import { useAutoHideHeader } from "@/hooks/use-auto-hide-header";
@@ -62,6 +62,7 @@ import {
 } from "@/lib/scroll-restoration";
 import { useIsSwitchingServer } from "@/lib/switching-server-store";
 import { m } from "@/paraglide/messages";
+import { client } from "@/utils/orpc";
 
 const dashboardRoute = getRouteApi("/dashboard");
 
@@ -168,7 +169,7 @@ function TaskEventsListener() {
  */
 function PresenceEventsListener() {
 	usePresenceEvents();
-	usePresenceIdle();
+	usePresenceIdle(client);
 	return null;
 }
 

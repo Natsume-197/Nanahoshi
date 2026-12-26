@@ -18,14 +18,8 @@ export function removeLegacyOfflineStorage(): void {
 
 /** Sign-out cleanup for every browser cache, including private reader files. */
 export async function clearOfflineCaches(): Promise<void> {
-	const readerCache = await import(
-		"@nanahoshi/reader/document/reader-book-cache"
-	);
-	const readerStorage = await import(
-		"@nanahoshi/reader/presentation/reader-storage"
-	);
-	await readerCache.clearReaderBookCache();
-	readerStorage.clearReaderStorage();
+	const { forgetReaderData } = await import("nanahoshi-reader/device");
+	await forgetReaderData();
 	try {
 		window.localStorage.removeItem("nanahoshi:recent-searches");
 		window.localStorage.removeItem("nanahoshi:recent-search-items");

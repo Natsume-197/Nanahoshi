@@ -1,4 +1,3 @@
-import { ReadingHistory } from "@nanahoshi/reader/sessions/reading-history";
 import { Badge } from "@nanahoshi/ui/components/badge";
 import { Button } from "@nanahoshi/ui/components/button";
 import {
@@ -41,6 +40,7 @@ import {
 	useRouter,
 	useSearch,
 } from "@tanstack/react-router";
+import { ReadingHistory } from "nanahoshi-reader/modules/sessions";
 import { lazy, type ReactNode, Suspense, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AddToListModal } from "@/components/books/add-to-list-modal";
@@ -78,6 +78,7 @@ import {
 	type DetailListRow,
 	SynopsisSection,
 } from "@/components/shared/synopsis-section";
+import { WebSessions } from "@/features/reader-web/web-sessions";
 import type { getBook } from "@/functions/books/get-book";
 import { useAbilities } from "@/hooks/use-abilities";
 import { useDebounce } from "@/hooks/use-debounce";
@@ -326,10 +327,12 @@ export function BookDetailPage() {
 						</TabsContent>
 
 						<TabsContent value="reading" className="pt-8">
-							<ReadingHistory
-								bookUuid={book.uuid}
-								amountChars={book.amountChars}
-							/>
+							<WebSessions>
+								<ReadingHistory
+									bookUuid={book.uuid}
+									amountChars={book.amountChars}
+								/>
+							</WebSessions>
 						</TabsContent>
 
 						{otherCopiesCount > 0 && (

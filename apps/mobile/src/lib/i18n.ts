@@ -1,9 +1,6 @@
 import { getLocales } from "expo-localization";
 import * as SecureStore from "expo-secure-store";
 import { useSyncExternalStore } from "react";
-import readerEn from "../../../../packages/reader/src/i18n/messages/en.json";
-import readerEs from "../../../../packages/reader/src/i18n/messages/es.json";
-import readerJa from "../../../../packages/reader/src/i18n/messages/ja.json";
 import en from "../../../web/messages/en.json";
 import es from "../../../web/messages/es.json";
 import ja from "../../../web/messages/ja.json";
@@ -18,17 +15,10 @@ import {
  * The phone app reads the web app's message catalogs directly, so every string
  * already translated for the web (en/es/ja) is translated here too and the two
  * never drift. Keys are the same dotted paths the web's `m["…"]` uses; the few
- * phone-only strings live in mobile-messages.ts under `mobile.*`, and the
- * reader's own strings in packages/reader's catalog.
+ * phone-only strings live in mobile-messages.ts.
  */
 type Catalog = Record<string, unknown>;
 const catalogs: Record<string, Catalog> = { en, es, ja };
-// The reader's own strings (reading sessions, goals) moved to its package.
-const readerCatalogs: Record<string, Catalog> = {
-	en: readerEn,
-	es: readerEs,
-	ja: readerJa,
-};
 
 const LANGUAGE_KEY = "nanahoshi.language";
 let languagePreference = parseLanguagePreference(
@@ -103,9 +93,7 @@ export function t(key: string, params?: Params): string {
 		mobileMessages[locale]?.[key] ??
 		mobileMessages.en[key] ??
 		resolve(lookup(catalogs[locale], key), params) ??
-		resolve(lookup(readerCatalogs[locale], key), params) ??
 		resolve(lookup(en, key), params) ??
-		resolve(lookup(readerEn, key), params) ??
 		key;
 	if (!params) return text;
 	return text.replace(/\{(\w+)\}/g, (whole, name: string) =>

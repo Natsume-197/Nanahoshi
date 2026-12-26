@@ -1,17 +1,10 @@
 import "./file-fetch";
-import { dismissTopOverlay } from "@nanahoshi/reader/interaction/back-dismiss";
 import "./styles.css";
-import { readerQueryUtils } from "@nanahoshi/reader/host/reader-host";
-import { m } from "@nanahoshi/reader/i18n/messages";
-import { findReadyReadListenPairing } from "@nanahoshi/reader/read-listen/pairing";
-import { useReadListenMode } from "@nanahoshi/reader/read-listen/use-read-listen-mode";
 import {
-	ReaderScreen,
-	type ReaderScreenBook,
-} from "@nanahoshi/reader/reader-screen";
-import { ReadingHistory } from "@nanahoshi/reader/sessions/reading-history";
-import type { StatsView } from "@nanahoshi/reader/sessions/stats-model";
-import { StatsPage } from "@nanahoshi/reader/stats/stats-page";
+	readerBook,
+	type ServerBook,
+	usePresenceIdle,
+} from "@nanahoshi/reader";
 import {
 	READER_BOOT_GLOBAL,
 	READER_BRIDGE_PROTOCOL,
@@ -19,12 +12,22 @@ import {
 	type ReaderBootScreen,
 } from "@nanahoshi/reader-bridge";
 import { Toaster } from "@nanahoshi/ui/components/sonner";
-import { bindUiLabels } from "@nanahoshi/ui/lib/labels";
 import {
 	QueryClient,
 	QueryClientProvider,
 	useQuery,
 } from "@tanstack/react-query";
+import { dismissTopOverlay, Reader } from "nanahoshi-reader";
+import {
+	findReadyReadListenPairing,
+	readListen,
+} from "nanahoshi-reader/modules/read-listen";
+import {
+	ReadingHistory,
+	SessionsProvider,
+	sessions,
+} from "nanahoshi-reader/modules/sessions";
+import { StatsPage, type StatsView } from "nanahoshi-reader/modules/statistics";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { connectNativeHost } from "./bridge-host";
@@ -40,7 +43,7 @@ function EmbedReader({
 	host,
 }: {
 	uuid: string;
-	book: ReaderScreenBook;
+	book: ServerBook;
 	userId: string;
 	serverId: string;
 	initialPairUuid: string | undefined;
@@ -48,18 +51,17 @@ function EmbedReader({
 }) {
 	// The web keeps the mode in the URL (?pair=); here the screen holds it.
 	const [pairUuid, setPairUuid] = useState(initialPairUuid);
-	const pairings = useQuery(
-		readerQueryUtils().readListen.getPairings.queryOptions({
-			input: { publicationUuid: uuid },
-		}),
-	);
-	const readyPairing = findReadyReadListenPairing(pairings.data?.pairings);
-	const isPdf = book.filename?.toLowerCase().endsWith(".pdf") ?? false;
-	const readListen = useReadListenMode({
-		uuid,
+	// Reading without touching the page for a while shows the member as away.
+	usePresenceIdle(host.api);
+	const pairings = useQuery({
+		queryKey: ["read-listen-pairings", uuid],
+		queryFn: ({ signal }) =>
+			host.api.readListen.getPairings({ publicationUuid: uuid }, { signal }),
+	});
+	const readListenModule = readListen({
+		...host.readListen,
 		pairUuid,
-		readyPairUuid: readyPairing?.id,
-		available: Boolean(!isPdf && (pairUuid || readyPairing)),
+		readyPairUuid: findReadyReadListenPairing(pairings.data?.pairings)?.id,
 		stopAudio: host.stopAudio,
 		enterMode: setPairUuid,
 		leaveMode: () => setPairUuid(undefined),
@@ -69,17 +71,13 @@ function EmbedReader({
 			initialPairUuid ? host.goBack() : setPairUuid(undefined),
 	});
 	return (
-		<ReaderScreen
-			book={book}
-			uuid={uuid}
-			userId={userId}
-			serverId={serverId}
-			onExit={() => {
-				readListen.clearEntry();
-				host.exitToBook();
-			}}
+		<Reader
+			host={host.reader}
+			book={readerBook(uuid, serverId, book, host.coverUrl)}
+			owner={userId}
+			modules={[readListenModule, sessions(host.sessions)]}
+			onExit={host.exitToBook}
 			onBookCompleted={host.exitToBook}
-			readListen={readListen}
 		/>
 	);
 }
@@ -166,22 +164,26 @@ function Screen({
 					initialPairUuid={screen.readListenPairUuid}
 					host={host}
 				/>
-			) : screen.kind === "history" ? (
-				<div className="px-4 pt-4 pb-[calc(1.5rem+var(--safe-area-bottom))]">
-					<ReadingHistory
-						bookUuid={screen.bookUuid}
-						medium={screen.medium}
-						amountChars={screen.amountChars}
-						durationSeconds={screen.durationSeconds}
-						chapters={screen.chapters}
-					/>
-				</div>
 			) : (
-				<StatsScreen
-					initialView={screen.view}
-					fitContent={screen.fitContent ?? false}
-					host={host}
-				/>
+				<SessionsProvider {...host.sessions}>
+					{screen.kind === "history" ? (
+						<div className="px-4 pt-4 pb-[calc(1.5rem+var(--safe-area-bottom))]">
+							<ReadingHistory
+								bookUuid={screen.bookUuid}
+								medium={screen.medium}
+								amountChars={screen.amountChars}
+								durationSeconds={screen.durationSeconds}
+								chapters={screen.chapters}
+							/>
+						</div>
+					) : (
+						<StatsScreen
+							initialView={screen.view}
+							fitContent={screen.fitContent ?? false}
+							host={host}
+						/>
+					)}
+				</SessionsProvider>
 			)}
 			<Toaster position="top-center" />
 		</QueryClientProvider>
@@ -217,7 +219,6 @@ whenBooted((boot) => {
 	host.onClose(() => root.render(null));
 	host.onOpen(show);
 	host.onBack(dismissTopOverlay);
-	bindUiLabels({ close: () => m["common.close"]() });
 	window.addEventListener("error", (event) => host.reportError(event.message));
 	if (config.screen) show(config.screen, config.serverId ?? "");
 	host.ready();

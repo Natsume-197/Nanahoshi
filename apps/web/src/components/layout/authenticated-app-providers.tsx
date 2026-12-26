@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { PlayerHostProvider } from "@/components/audio-player/player-host";
 import { SettingsModalHost } from "@/components/layout/settings-modal-host";
-import { AudioPlayerProvider } from "@/context/audio-player-context";
+import { AppPlayer } from "@/features/reader-web/app-player";
 import { useSession } from "@/hooks/use-session";
 import { useSessionLifecycle } from "@/hooks/use-session-lifecycle";
 
@@ -16,9 +15,7 @@ export function AuthenticatedAppProviders({
 
 	return (
 		<SettingsModalHost>
-			<AudioPlayerProvider userId={session?.user.id}>
-				<PlayerHostProvider>{children}</PlayerHostProvider>
-			</AudioPlayerProvider>
+			<AppPlayer userId={session?.user.id}>{children}</AppPlayer>
 		</SettingsModalHost>
 	);
 }

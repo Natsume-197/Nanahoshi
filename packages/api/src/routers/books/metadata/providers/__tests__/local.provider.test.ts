@@ -3,7 +3,7 @@ import type {
 	EbookDocument,
 	HtmlContent,
 	PagedContent,
-} from "@nanahoshi/ebook-parser/types";
+} from "nanahoshi-reader/parser/types";
 import sharp from "sharp";
 
 const openEbookFile = mock(async (): Promise<EbookDocument> => {
@@ -17,7 +17,7 @@ mock.module("@nanahoshi/env/server", () => ({
 	},
 }));
 mock.module("@nanahoshi/db", () => ({ db: {} }));
-mock.module("@nanahoshi/ebook-parser/node", () => ({ openEbookFile }));
+mock.module("nanahoshi-reader/parser/node", () => ({ openEbookFile }));
 
 const {
 	classifyEbookIdentifiers,

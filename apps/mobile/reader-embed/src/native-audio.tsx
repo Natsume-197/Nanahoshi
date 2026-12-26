@@ -1,8 +1,4 @@
 import type {
-	ReadListenAudio,
-	ReadListenControls,
-} from "@nanahoshi/reader/read-listen/audio";
-import type {
 	ReaderAudioState,
 	ReaderPageBridge,
 	ReaderToHostMessage,
@@ -10,6 +6,10 @@ import type {
 } from "@nanahoshi/reader-bridge";
 import { useMountEffect } from "@nanahoshi/ui/hooks/use-mount-effect";
 import { useOnUnmount } from "@nanahoshi/ui/hooks/use-on-unmount";
+import type {
+	ReadListenAudio,
+	ReadListenControls,
+} from "nanahoshi-reader/modules/read-listen";
 import { useSyncExternalStore } from "react";
 
 // The native player reports twice a second; the highlight moves between

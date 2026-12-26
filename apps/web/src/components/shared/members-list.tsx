@@ -1,4 +1,3 @@
-import { ReadListenIcon } from "@nanahoshi/reader/ui/read-listen-icon";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -18,6 +17,7 @@ import { BookOpen, DotsThree, Headphones } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { ReadListenIcon } from "nanahoshi-reader/modules/read-listen";
 import { useRef, useState } from "react";
 import { resolveLiveListeningPosition } from "@/components/shared/member-activity-progress";
 import { PRESENCE_DOT } from "@/components/shared/presence-dot";

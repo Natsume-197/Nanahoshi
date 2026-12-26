@@ -24,6 +24,7 @@
 		"@orpc/server": "catalog:",
 		"@orpc/zod": "catalog:",
 		"hono": "catalog:",
+		"nanahoshi-reader": "catalog:",
 		"sharp": "^0.35.4"
 	},
 	"devDependencies": {

@@ -3,13 +3,12 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 
 import { ErrorPage, NotFoundPage } from "./components/shared/error-page";
+import { connectReader } from "./features/reader-web/connect";
 import { getSessionErrorKind } from "./lib/auth-session-error";
-import { bindWebReaderHost, bindWebReaderRouter } from "./lib/reader-host";
 import { m } from "./paraglide/messages";
 import { routeTree } from "./routeTree.gen";
 import { createQueryClient, orpc, queryClient } from "./utils/orpc";
 
-bindWebReaderHost();
 bindUiLabels({ close: () => m["common.close"]() });
 
 export const getRouter = () => {
@@ -71,7 +70,7 @@ export const getRouter = () => {
 			</QueryClientProvider>
 		),
 	});
-	bindWebReaderRouter(router);
+	connectReader(router);
 	return router;
 };
 

@@ -1,5 +1,4 @@
 import { ScrollArea } from "@base-ui/react/scroll-area";
-import { ReadListenIcon } from "@nanahoshi/reader/ui/read-listen-icon";
 import { useWindowEvent } from "@nanahoshi/ui/hooks/use-window-event";
 import { cn } from "@nanahoshi/ui/lib/utils";
 import {
@@ -16,6 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { ReadListenIcon } from "nanahoshi-reader/modules/read-listen";
 import { type ComponentType, Fragment, type ReactNode } from "react";
 import { MyLibrarySection } from "@/components/dashboard/my-library-section";
 import {
