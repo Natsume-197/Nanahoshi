@@ -1,4 +1,4 @@
-import { useAudiobookPlaybackStatus } from "@/context/audio-player-context";
+import { useAudiobookPlaybackStatus } from "nanahoshi-reader/modules/player";
 import { m } from "@/paraglide/messages";
 
 const BAR_DELAYS = ["0ms", "-300ms", "-600ms"];

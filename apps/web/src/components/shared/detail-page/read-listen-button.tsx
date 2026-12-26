@@ -1,5 +1,3 @@
-import { findReadyReadListenPairings } from "@nanahoshi/reader/read-listen/pairing";
-import { ReadListenIcon } from "@nanahoshi/reader/ui/read-listen-icon";
 import { Button } from "@nanahoshi/ui/components/button";
 import {
 	DropdownMenu,
@@ -10,6 +8,10 @@ import {
 import { cn } from "@nanahoshi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import {
+	findReadyReadListenPairings,
+	ReadListenIcon,
+} from "nanahoshi-reader/modules/read-listen";
 import { m } from "@/paraglide/messages";
 import { orpc } from "@/utils/orpc";
 import { HERO_SECONDARY_BUTTON } from "./detail-hero";

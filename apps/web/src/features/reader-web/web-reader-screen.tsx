@@ -1,30 +1,35 @@
-import { ebookSourceFormatForFilename } from "@nanahoshi/api/modules/scanning/supportedExtensions";
-import { findReadyReadListenPairing } from "@nanahoshi/reader/read-listen/pairing";
 import {
-	loadReadListenReaderSession,
-	navigateReadListenReaderMode,
-	planReadListenReaderExit,
-} from "@nanahoshi/reader/read-listen/reader-session";
-import { useReadListenMode } from "@nanahoshi/reader/read-listen/use-read-listen-mode";
-import {
-	ReaderScreen,
-	type ReaderScreenBook,
-} from "@nanahoshi/reader/reader-screen";
-import { resolveReaderServerId } from "@nanahoshi/reader/session/reader-server-id";
-import { ReaderLoadingScreen } from "@nanahoshi/reader/ui/chrome/reader-loading-screen";
+	readerBook,
+	type ServerBook,
+	usePresenceIdle,
+} from "@nanahoshi/reader";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
-import { shouldReserveReaderPlayerSpace } from "@/components/audio-player/player-route-visibility";
+import { Reader, ReaderLoadingScreen } from "nanahoshi-reader";
 import {
 	useAudioPlayerActions,
 	useAudioPlayerBook,
 	useAudioPlayerExpanded,
-} from "@/context/audio-player-context";
+} from "nanahoshi-reader/modules/player";
+import {
+	findReadyReadListenPairing,
+	loadReadListenReaderSession,
+	readListen,
+} from "nanahoshi-reader/modules/read-listen";
+import { sessions } from "nanahoshi-reader/modules/sessions";
+import { shouldReserveReaderPlayerSpace } from "@/components/audio-player/player-route-visibility";
 import { usePresenceEvents } from "@/hooks/use-presence-events";
 import { useSyncActiveOrg } from "@/hooks/use-sync-active-org";
 import { authClient } from "@/lib/auth-client";
+import {
+	navigateReadListenReaderMode,
+	planReadListenReaderExit,
+} from "@/lib/read-listen/reader-routes";
 import { transitionReadListenNavigation } from "@/lib/read-listen/view-transition";
-import { orpc } from "@/utils/orpc";
+import { getCoverUrl } from "@/utils/covers";
+import { client, orpc } from "@/utils/orpc";
+import { webReader, webReadListen, webSessions } from "./connect";
+import { resolveReaderServerId } from "./reader-server-id";
 
 export function ReaderRoutePending() {
 	const audioPlayerBook = useAudioPlayerBook();
@@ -53,7 +58,7 @@ export function WebReaderScreen({
 	sessionServerId,
 	readListenPairUuid,
 }: {
-	book: ReaderScreenBook | null | undefined;
+	book: ServerBook | null | undefined;
 	switchedOrgId: string | null | undefined;
 	uuid: string;
 	userId: string;
@@ -76,13 +81,10 @@ export function WebReaderScreen({
 		}),
 	);
 	const readyPairing = findReadyReadListenPairing(pairingsQuery.data?.pairings);
-	const isPdfBook =
-		!!book?.filename && ebookSourceFormatForFilename(book.filename) === "pdf";
-	const readListen = useReadListenMode({
-		uuid,
+	const readListenModule = readListen({
+		...webReadListen,
 		pairUuid: readListenPairUuid,
 		readyPairUuid: readyPairing?.id,
-		available: Boolean(!isPdfBook && (readListenPairUuid || readyPairing)),
 		stopAudio: stop,
 		enterMode: (pairUuid) =>
 			navigateReadListenReaderMode({
@@ -124,6 +126,9 @@ export function WebReaderScreen({
 					await router.navigate({ href: plan.href });
 				},
 			}),
+		playerBar: reservePlayerSpace
+			? { expanded: isAudioPlayerExpanded }
+			: undefined,
 	});
 
 	useSyncActiveOrg(switchedOrgId);
@@ -131,6 +136,7 @@ export function WebReaderScreen({
 	// otherwise drop the presence connection mid-read. Keeping the socket open
 	// here holds them "online" (and "reading" via the sync).
 	usePresenceEvents();
+	usePresenceIdle(client);
 
 	const { data: activeOrg, isPending: activeOrgPending } =
 		authClient.useActiveOrganization();
@@ -144,7 +150,6 @@ export function WebReaderScreen({
 	const openBookDetail = () =>
 		navigate({ to: "/dashboard/books/$uuid", params: { uuid } });
 	const exitReader = () => {
-		readListen.clearEntry();
 		if (!readListenPairUuid) {
 			void openBookDetail();
 			return;
@@ -155,17 +160,23 @@ export function WebReaderScreen({
 		});
 	};
 
+	// On a cold load the server is known a moment later, once the session loads.
+	if (!serverId && activeOrgPending)
+		return (
+			<ReaderLoadingScreen
+				state={{ phase: "loading" }}
+				reservePlayerSpace={reservePlayerSpace}
+			/>
+		);
+
 	return (
-		<ReaderScreen
-			book={book}
-			uuid={uuid}
-			userId={userId}
-			serverId={serverId}
+		<Reader
+			host={webReader}
+			book={readerBook(uuid, serverId, book, getCoverUrl)}
+			owner={userId}
+			modules={[readListenModule, sessions(webSessions)]}
 			onExit={exitReader}
 			onBookCompleted={openBookDetail}
-			reservePlayerSpace={reservePlayerSpace}
-			playerExpanded={isAudioPlayerExpanded}
-			readListen={readListen}
 		/>
 	);
 }

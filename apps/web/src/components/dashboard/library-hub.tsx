@@ -1,4 +1,3 @@
-import { ReadListenIcon } from "@nanahoshi/reader/ui/read-listen-icon";
 import { Skeleton } from "@nanahoshi/ui/components/skeleton";
 import { cn } from "@nanahoshi/ui/lib/utils";
 import {
@@ -15,6 +14,7 @@ import {
 } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { ReadListenIcon } from "nanahoshi-reader/modules/read-listen";
 import { CollectionToolbar } from "@/components/shared/collection-toolbar";
 import { PAGE_SHELL } from "@/lib/page-layout";
 import { m } from "@/paraglide/messages";

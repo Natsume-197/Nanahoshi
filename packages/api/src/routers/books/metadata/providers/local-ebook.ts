@@ -1,11 +1,11 @@
-import { openEbookFile } from "@nanahoshi/ebook-parser/node";
+import { load } from "cheerio";
+import { openEbookFile } from "nanahoshi-reader/parser/node";
 import type {
 	EbookContent,
 	EbookMetadata,
 	EbookResource,
 	HtmlContent,
-} from "@nanahoshi/ebook-parser/types";
-import { load } from "cheerio";
+} from "nanahoshi-reader/parser/types";
 import sharp from "sharp";
 import {
 	acquireCover,

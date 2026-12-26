@@ -4,9 +4,9 @@
 @import "@fontsource-variable/geist";
 
 @import "../../../../packages/ui/src/styles/theme.css";
+@import "nanahoshi-reader/styles.css";
 
 @source "../../../../packages/ui/src";
-@source "../../../../packages/reader/src";
 
 /* The phone is monochrome (src/theme.ts): the web's lavender dark primary
    would make the reader's buttons the app's only purple. */

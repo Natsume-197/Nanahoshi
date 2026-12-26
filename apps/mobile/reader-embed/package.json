@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "bun run --cwd ../../../packages/reader generate:i18n && vite build",
+		"build": "vite build",
 		"dev": "vite",
 		"check-types": "tsc --noEmit"
 	},
@@ -16,6 +16,7 @@
 		"@nanahoshi/ui": "workspace:*",
 		"@orpc/client": "catalog:",
 		"@tanstack/react-query": "^5.103.1",
+		"nanahoshi-reader": "catalog:",
 		"react": "19.3.0",
 		"react-dom": "19.3.0",
 		"shadcn": "^4.21.0",

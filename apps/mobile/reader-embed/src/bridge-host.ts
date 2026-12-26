@@ -1,8 +1,11 @@
 import { COVER_QUALITY } from "@nanahoshi/api/lib/cover-ladder";
 import {
-	bindReaderHost,
+	type CoverUrl,
 	type ReaderApi,
-} from "@nanahoshi/reader/host/reader-host";
+	serverReader,
+	serverReadListen,
+	serverSessions,
+} from "@nanahoshi/reader";
 import {
 	createReaderPageBridge,
 	READER_RECEIVER_GLOBAL,
@@ -13,6 +16,7 @@ import {
 	type ReaderToHostMessage,
 } from "@nanahoshi/reader-bridge";
 import { createORPCClient } from "@orpc/client";
+import { bindReaderLocale } from "nanahoshi-reader";
 import { toast } from "sonner";
 import { createNativeAudio } from "./native-audio";
 
@@ -102,27 +106,38 @@ export function connectNativeHost(boot: ReaderBootConfig) {
 		boot.colorScheme === "dark",
 	);
 
-	bindReaderHost({
-		api: createORPCClient(new ReaderBridgeLink(bridge)) as ReaderApi,
-		locale: () => boot.locale,
-		coverUrl: (filename, width) =>
-			`${boot.serverUrl}/api/data/covers/${filename}?width=${width}&quality=${COVER_QUALITY}`,
+	const api = createORPCClient(new ReaderBridgeLink(bridge)) as ReaderApi;
+	const coverUrl: CoverUrl = (filename, width) =>
+		`${boot.serverUrl}/api/data/covers/${filename}?width=${width}&quality=${COVER_QUALITY}`;
+	const locale = () => boot.locale;
+	// The statistics and the history are shown without opening the reader.
+	bindReaderLocale(locale);
+	const reader = serverReader(api, {
+		locale,
 		setChromeColor: (color) =>
 			send({ type: "chrome-color", color: color && toRgb(color) }),
 		setImmersive: (immersive) => send({ type: "immersive", immersive }),
 		notifyError: (message) => toast.error(message),
-		openAppRoute: (href) => send({ type: "navigate", href }),
-		usePlayAudiobook: () => (uuid) => send({ type: "play-audiobook", uuid }),
-		readListenAudio: createNativeAudio(bridge, send),
 		// The native app already keeps the book file on disk.
-		cacheBookFiles: false,
+		cacheFiles: false,
 		onProgressSaved: () =>
 			send({ type: "invalidate", target: "reading-progress" }),
-		onReadingSessionEnded: () =>
+		onReadingEnded: () =>
 			send({ type: "invalidate", target: "recommendations" }),
 	});
+	const playAudiobook = (uuid: string) =>
+		send({ type: "play-audiobook", uuid });
 
 	return {
+		api,
+		coverUrl,
+		reader,
+		sessions: serverSessions(api, {
+			coverUrl,
+			openLink: (href) => send({ type: "navigate", href }),
+			usePlayAudiobook: () => playAudiobook,
+		}),
+		readListen: serverReadListen(api, createNativeAudio(bridge, send)),
 		exitToBook: () => {
 			if (screen?.kind === "reader")
 				send({

@@ -1,6 +1,5 @@
 import "@nanahoshi/test-utils/setup-dom";
 import { beforeEach, describe, expect, test } from "bun:test";
-import { readerApi, readerHost } from "@nanahoshi/reader/host/reader-host";
 import {
 	encodeRpcPayload,
 	hostDeliveryScript,
@@ -40,7 +39,7 @@ describe("the reader page's native host", () => {
 	const host = connectNativeHost(boot);
 
 	test("sends every reader API call to the app and resolves with its answer", async () => {
-		const progress = readerApi().readingProgress.getProgress({
+		const progress = host.api.readingProgress.getProgress({
 			bookUuid: "book-1",
 		});
 		const call = posted.find((m) => m.type === "rpc");
@@ -67,7 +66,7 @@ describe("the reader page's native host", () => {
 	});
 
 	test("the reader theme tints the app's status bar", () => {
-		readerHost().setChromeColor("oklch(0.21 0 0)");
+		host.reader.setChromeColor?.("oklch(0.21 0 0)");
 
 		expect(posted).toEqual([
 			{ type: "chrome-color", color: "oklch(0.21 0 0)" },
@@ -104,7 +103,7 @@ describe("the reader page's native host", () => {
 	});
 
 	test("the app keeps book files, so the reader does not duplicate them", () => {
-		expect(readerHost().cacheBookFiles).toBe(false);
+		expect(host.reader.cacheFiles).toBe(false);
 	});
 
 	test("a page inside a native list tells the app its height as it changes", () => {

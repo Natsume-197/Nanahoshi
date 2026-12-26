@@ -7,7 +7,7 @@ export function chapterName(chapter: Chapter | undefined, index: number) {
 	);
 }
 
-/** The web's formatChapterLabel: "3. Title", or "Chapter 3" untitled. */
+/** The same label as the web player's: "3. Title", or "Chapter 3" untitled. */
 export function chapterLabel(chapter: Chapter | undefined, index: number) {
 	return chapter?.title
 		? `${index + 1}. ${chapter.title}`

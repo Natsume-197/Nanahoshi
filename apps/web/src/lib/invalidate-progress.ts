@@ -1,3 +1,4 @@
+import { overviewKey } from "nanahoshi-reader/modules/sessions";
 import { invalidateEverywhere } from "@/lib/invalidate-everywhere";
 import { orpc, queryClient } from "@/utils/orpc";
 
@@ -19,9 +20,7 @@ export function invalidateReadingProgress() {
 
 // Finishing a book shows up in the stats; only an open page refetches, the rest on return.
 function invalidateStatistics() {
-	void queryClient.invalidateQueries({
-		queryKey: orpc.readingSessions.overview.key(),
-	});
+	void queryClient.invalidateQueries({ queryKey: overviewKey() });
 }
 
 /**

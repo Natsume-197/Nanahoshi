@@ -1,7 +1,0 @@
-{
-	"extends": "@nanahoshi/config/tsconfig.base.json",
-	"compilerOptions": {
-		"lib": ["ESNext", "DOM"]
-	},
-	"include": ["src"]
-}

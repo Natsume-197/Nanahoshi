@@ -2,15 +2,19 @@ import "@nanahoshi/test-utils/setup-dom";
 import { afterEach, describe, expect, mock, test } from "bun:test";
 import { type ComponentProps, createContext, useContext } from "react";
 
+const player = await import("nanahoshi-reader/modules/player");
 const { cleanup, fireEvent, render } = await import("@testing-library/react");
 const Playback = createContext({ uuid: "this-book", globalCurrentTime: 0 });
 const seekTo = mock(() => {});
 const loadAudiobook = mock(() => {});
 const actions = { seekTo, loadAudiobook };
-mock.module("@/context/audio-player-context", () => ({
+mock.module("nanahoshi-reader/modules/player", () => ({
+	...player,
 	useAudioPlayerBook: () => ({ uuid: useContext(Playback).uuid }),
 	useAudioPlayerState: () => useContext(Playback),
 	useAudioPlayerActions: () => actions,
+}));
+mock.module("@/features/reader-web/player-source", () => ({
 	toPlayerData: (data: unknown) => data,
 }));
 const { ChaptersSection } = await import("./chapters-section");

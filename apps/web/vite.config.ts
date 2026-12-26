@@ -35,14 +35,6 @@ export default defineConfig(({ command }) => ({
 			strategy: ["cookie", "preferredLanguage", "baseLocale"],
 			cookieName: "locale",
 		}),
-		// The reader's own catalog; its locale follows the host (see reader-host).
-		paraglideVitePlugin({
-			project: "../../packages/reader/src/i18n/project.inlang",
-			outdir: "../../packages/reader/src/i18n/paraglide",
-			outputStructure:
-				command === "serve" ? "locale-modules" : "message-modules",
-			strategy: ["globalVariable", "baseLocale"],
-		}),
 		tailwindcss(),
 		tanstackStart(),
 		viteReact(),
@@ -51,7 +43,13 @@ export default defineConfig(({ command }) => ({
 		tsconfigPaths: true,
 		// Keep a single React runtime even when a package manager hoists peers
 		// differently across this workspace.
-		dedupe: ["react", "react-dom", "use-sync-external-store"],
+		dedupe: [
+			"react",
+			"react-dom",
+			"use-sync-external-store",
+			// The reader refreshes its data in the app's own cache.
+			"@tanstack/react-query",
+		],
 	},
 	optimizeDeps: {
 		// Lazy routes otherwise discover these after startup, forcing a reload
@@ -66,7 +64,8 @@ export default defineConfig(({ command }) => ({
 		],
 	},
 	ssr: {
-		noExternal: ["@better-auth/core", "better-auth"],
+		// The reader's modules import their own styles, which only Vite can read.
+		noExternal: ["@better-auth/core", "better-auth", "nanahoshi-reader"],
 	},
 	server: {
 		port: 7332,

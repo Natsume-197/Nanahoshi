@@ -18,7 +18,7 @@ Bun workspaces + Turborepo monorepo with the following packages:
 - `packages/env` — Environment variable validation via `@t3-oss/env-core` + Zod
 - `packages/config` — Shared TypeScript/build config
 - `packages/ui` — shadcn components (`components/`), `cn` (`lib/utils`) and generic React hooks (`hooks/`), shared by the web app and the reader. Add shadcn components from `packages/ui` (it has its own `components.json`).
-- `packages/reader` — the book reader (engines, settings, reading tracker), embedded by the web app and the mobile WebView
+- `packages/reader` — connects the `nanahoshi-reader` package (the book reader, from its own repo) to this server, for the web app and the mobile WebView
 - `packages/reader-bridge` — message protocol between the reader running in the mobile WebView and the native host (oRPC calls are forwarded to the host's client)
 - `packages/test-utils` — `setup-dom` and `renderBindingHook` for Bun tests
 
@@ -105,7 +105,7 @@ The oRPC client is wired into TanStack Query via `createTanstackQueryUtils` in `
 
 Route context provides `{ orpc, queryClient }` — auth guards use `beforeLoad` to check session and redirect to `/login`.
 
-The reader lives in `packages/reader` (`@nanahoshi/reader`) because the web app and the mobile WebView both embed it. It depends on workspace packages only, never on an app (`src/boundary.test.ts` enforces it), and exposes an explicit public API through `exports` in its `package.json`. It reaches the server and the app only through the `ReaderHost` bound at startup (`packages/reader/src/host/reader-host.ts`; the web binding is `apps/web/src/lib/reader-host.ts`). The reader package also owns the reading-session panel, the stats page (`src/stats`) and Read & Listen's runtime (`src/read-listen`); Read & Listen plays through `ReaderHost.readListenAudio` (the web's HTML audio player, or the phone's native player over the bridge), and app links go through `openAppRoute`/`AppLink`. Web-only wiring (router, org switching, the gateway socket, Read & Listen's URL mode) lives in `apps/web/src/features/reader-web`. The reader has its own Paraglide catalog in `packages/reader/src/i18n/messages`; its locale follows the host.
+The reader, the audiobook player, the reading sessions, the statistics and the book parser come from the [`nanahoshi-reader`](https://github.com/Natsume-197/nanahoshi-reader) package. Nothing of it is copied here: a fix for the reader goes to that repo, and here only its version goes up. `packages/reader` (`@nanahoshi/reader`) is the connection between the package and this server (where a book, a position, a setting or a session is asked for), shared by the web app and the mobile WebView, with one test per promise. What only the web has (router, org switching, the gateway socket, Read & Listen's URL mode, the player around the whole app) lives in `apps/web/src/features/reader-web`; what only the phone has, in `apps/mobile/reader-embed`.
 
 The mobile app (`apps/mobile`) shows the reader through `apps/mobile/reader-embed`: a Vite build of one self-contained HTML (`bun run --cwd apps/mobile reader:bundle`) opened from `file://` in a WebView. The app is its host: it answers the page's oRPC calls with its own client, downloads books to the document directory (so they open offline) and drives the native audio player for Read & Listen.
 

@@ -4,6 +4,26 @@
  */
 export const mobileMessages: Record<string, Record<string, string>> = {
 	en: {
+		// The reading panel of a book. The reader has its own copy of these.
+		"read_listen.disable_reader": "Stop Read & Listen",
+		reading_time: "Time",
+		reading_recorded: "Time recorded",
+		reading_days: "Days of reading",
+		listening_days: "Listening days",
+		reading_evolution: "Your reading over time",
+		listening_evolution: "Your listening over time",
+		reading_empty_title: "No reading recorded yet",
+		reading_empty_hint:
+			"Read for a few minutes and you'll see your pace, your progress and when you'll finish the book here.",
+		listening_empty_title: "No listening recorded yet",
+		listening_empty_hint:
+			"Listen for a few minutes to see your pace, your progress and when you'll finish the audiobook.",
+		reading_insufficient: "Keep reading to get an estimate",
+		reading_goal_title: "Reading goal",
+		listening_goal_title: "Listening goal",
+		reading_goal_set: "Set a goal",
+		reading_goal_summary: "Goal: {date}",
+		reading_view_history: "View book history",
 		"mobile.export.ready": "Ready — save it on this phone or share it.",
 		"mobile.export.saving": "Saving · {percent}%",
 		"mobile.export.save": "Save",
@@ -349,6 +369,26 @@ export const mobileMessages: Record<string, Record<string, string>> = {
 		"mobile.intro.goal_value": "{done} / {goal} min",
 	},
 	es: {
+		// The reading panel of a book. The reader has its own copy of these.
+		"read_listen.disable_reader": "Detener Leer y escuchar",
+		reading_time: "Tiempo",
+		reading_recorded: "Tiempo registrado",
+		reading_days: "Días de lectura",
+		listening_days: "Días de escucha",
+		reading_evolution: "Tu lectura en el tiempo",
+		listening_evolution: "Tu escucha en el tiempo",
+		reading_empty_title: "Todavía no hay lecturas registradas",
+		reading_empty_hint:
+			"Lee unos minutos y aquí verás tu ritmo, tu progreso y cuándo terminarás el libro.",
+		listening_empty_title: "Todavía no hay escuchas registradas",
+		listening_empty_hint:
+			"Escucha unos minutos y aquí verás tu ritmo, tu progreso y cuándo terminarás el audiolibro.",
+		reading_insufficient: "Sigue leyendo para obtener una estimación",
+		reading_goal_title: "Meta de lectura",
+		listening_goal_title: "Meta de escucha",
+		reading_goal_set: "Poner una meta",
+		reading_goal_summary: "Meta: {date}",
+		reading_view_history: "Ver historial del libro",
 		"mobile.export.ready": "Listo: guárdalo en el teléfono o compártelo.",
 		"mobile.export.saving": "Guardando · {percent} %",
 		"mobile.export.save": "Guardar",
@@ -707,6 +747,26 @@ export const mobileMessages: Record<string, Record<string, string>> = {
 		"mobile.intro.goal_value": "{done} / {goal} min",
 	},
 	ja: {
+		// The reading panel of a book. The reader has its own copy of these.
+		"read_listen.disable_reader": "読みながら聴くを終了",
+		reading_time: "時間",
+		reading_recorded: "記録時間",
+		reading_days: "読書日数",
+		listening_days: "リスニング日数",
+		reading_evolution: "読書の推移",
+		listening_evolution: "リスニングの推移",
+		reading_empty_title: "まだ読書記録がありません",
+		reading_empty_hint:
+			"数分読むと、ペース・進捗・読了予定日がここに表示されます。",
+		listening_empty_title: "まだリスニングの記録がありません",
+		listening_empty_hint:
+			"数分聴くと、ペース・進み具合・聴き終わる予定日がここに表示されます。",
+		reading_insufficient: "読書データが増えると推定できます",
+		reading_goal_title: "読書目標",
+		listening_goal_title: "リスニング目標",
+		reading_goal_set: "目標を設定",
+		reading_goal_summary: "目標: {date}",
+		reading_view_history: "この本の履歴を見る",
 		"mobile.export.ready": "準備完了。端末に保存するか共有してください。",
 		"mobile.export.saving": "保存中・{percent}%",
 		"mobile.export.save": "保存",

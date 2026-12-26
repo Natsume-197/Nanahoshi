@@ -1,4 +1,3 @@
-import { ReadingHistory } from "@nanahoshi/reader/sessions/reading-history";
 import { Button } from "@nanahoshi/ui/components/button";
 import {
 	DropdownMenu,
@@ -31,6 +30,8 @@ import {
 	useRouter,
 	useSearch,
 } from "@tanstack/react-router";
+import { useIsAudiobookLoading } from "nanahoshi-reader/modules/player";
+import { ReadingHistory } from "nanahoshi-reader/modules/sessions";
 import { Fragment, useId, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -72,7 +73,7 @@ import {
 	DetailListSection,
 	SynopsisSection,
 } from "@/components/shared/synopsis-section";
-import { useIsAudiobookLoading } from "@/context/audio-player-context";
+import { WebSessions } from "@/features/reader-web/web-sessions";
 import type { getAudiobook } from "@/functions/books/get-audiobook";
 import { useAbilities } from "@/hooks/use-abilities";
 import { PAGE_GUTTER, PAGE_GUTTER_BLEED } from "@/lib/page-layout";
@@ -305,12 +306,14 @@ export function AudiobookDetailPage() {
 							</TabsContent>
 						)}
 						<TabsContent value="listening" className="pt-8">
-							<ReadingHistory
-								bookUuid={audiobook.uuid}
-								durationSeconds={audiobook.duration}
-								chapters={audiobook.chapters ?? undefined}
-								medium="listening"
-							/>
+							<WebSessions>
+								<ReadingHistory
+									bookUuid={audiobook.uuid}
+									durationSeconds={audiobook.duration}
+									chapters={audiobook.chapters ?? undefined}
+									medium="listening"
+								/>
+							</WebSessions>
 						</TabsContent>
 					</Tabs>
 

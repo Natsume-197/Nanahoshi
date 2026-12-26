@@ -115,19 +115,6 @@
 			}
 		},
 		{
-			"includes": ["packages/reader/src/ui/styles/reader.css"],
-			"linter": {
-				"rules": {
-					"complexity": {
-						"noImportantStyles": "off"
-					},
-					"style": {
-						"noDescendingSpecificity": "off"
-					}
-				}
-			}
-		},
-		{
 			"includes": ["**/components/ui/**", "packages/ui/src/components/**"],
 			"linter": {
 				"rules": {

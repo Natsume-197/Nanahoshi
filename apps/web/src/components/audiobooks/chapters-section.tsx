@@ -1,17 +1,15 @@
-import { useCallback } from "react";
 import {
 	type Chapter,
 	ChapterList,
-} from "@/components/audio-player/chapter-list";
-import {
-	toPlayerData,
+	getActiveChapterIndex,
 	useAudioPlayerActions,
 	useAudioPlayerBook,
 	useAudioPlayerState,
-} from "@/context/audio-player-context";
+} from "nanahoshi-reader/modules/player";
+import { useCallback } from "react";
+import { toPlayerData } from "@/features/reader-web/player-source";
 import type { getAudiobook } from "@/functions/books/get-audiobook";
 import { m } from "@/paraglide/messages";
-import { getActiveChapterIndex } from "@/utils/chapters";
 
 type AudiobookData = NonNullable<Awaited<ReturnType<typeof getAudiobook>>>;
 

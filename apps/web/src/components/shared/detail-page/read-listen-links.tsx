@@ -1,8 +1,8 @@
-import { resolveReadListenPairState } from "@nanahoshi/reader/read-listen/pairing";
 import { DropdownMenuItem } from "@nanahoshi/ui/components/dropdown-menu";
 import { BookOpen, Headphones, Waveform } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { resolveReadListenPairState } from "nanahoshi-reader/modules/read-listen";
 import type { ReactNode } from "react";
 import { m } from "@/paraglide/messages";
 import { formatReadingTime } from "@/utils/format";

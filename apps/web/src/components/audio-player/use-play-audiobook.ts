@@ -1,9 +1,7 @@
+import { useAudioPlayerActions } from "nanahoshi-reader/modules/player";
 import { useCallback } from "react";
 import { toast } from "sonner";
-import {
-	toPlayerData,
-	useAudioPlayerActions,
-} from "@/context/audio-player-context";
+import { toPlayerData } from "@/features/reader-web/player-source";
 import { posthog } from "@/lib/posthog";
 import { m } from "@/paraglide/messages";
 import { client, orpc, queryClient } from "@/utils/orpc";
