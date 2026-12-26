@@ -1,5 +1,12 @@
 #!/bin/sh
 set -eu
+# The updater sidecar runs from this same image without s6 or the API: it is
+# healthy while it keeps rewriting its status file (every 30 s, protocol.ts).
+if tr '\0' ' ' </proc/1/cmdline | grep -q '/dist/updater\.mjs'; then
+	status="${NANAHOSHI_UPDATER_DIR:-/var/lib/nanahoshi-updater}/status.json"
+	[ -n "$(find "$status" -mmin -2)" ]
+	exit
+fi
 for service in api worker; do
 	[ "$(/command/s6-svstat -o up "/run/service/$service")" = true ]
 done

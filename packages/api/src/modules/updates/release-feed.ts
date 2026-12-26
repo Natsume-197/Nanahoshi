@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { compareVersions, isPrerelease, parseVersion } from "./version";
+import {
+	compareVersions,
+	isNewerVersion,
+	isPrerelease,
+	parseVersion,
+} from "./version";
 
 // The newest releases, read from GitHub's public releases API. The request
 // carries no instance identity: no cookie, no token, and a generic User-Agent.
@@ -62,12 +67,15 @@ export function selectNewerReleases(
 		)
 		.sort((a, b) => compareVersions(b.version, a.version) ?? 0);
 	const latest = releases[0] ?? null;
-	const newer = parseVersion(current)
-		? releases.filter(
-				(release) => (compareVersions(release.version, current) ?? 0) > 0,
-			)
-		: [];
-	return { latest, newer: newer.slice(0, RELEASES_KEPT) };
+	return {
+		latest,
+		newer: releasesSince(releases, current).slice(0, RELEASES_KEPT),
+	};
+}
+
+/** Those newer than `current`; none for a development build. */
+export function releasesSince(releases: Release[], current: string) {
+	return releases.filter((release) => isNewerVersion(release.version, current));
 }
 
 export async function fetchReleases(

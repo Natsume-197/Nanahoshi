@@ -17,6 +17,7 @@ import {
 	SettingRow,
 	SettingRows,
 } from "@/components/settings/setting-rows";
+import { ReleaseNotes } from "@/features/updates/release-notes";
 import { useUpdateEvents } from "@/features/updates/use-updates";
 import { m } from "@/paraglide/messages";
 import { getLocale } from "@/paraglide/runtime";
@@ -403,8 +404,8 @@ export function UpdatesSettings() {
 								</a>
 							</header>
 							{release.notes && (
-								<div className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words text-foreground/90 text-sm leading-relaxed">
-									{release.notes}
+								<div className="max-h-80 overflow-y-auto">
+									<ReleaseNotes notes={release.notes} />
 								</div>
 							)}
 						</article>

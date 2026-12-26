@@ -5,6 +5,7 @@ import { quietSince, readBusyReasons } from "../../modules/updates/idle";
 import { installBlockFor } from "../../modules/updates/install-block";
 import {
 	fetchReleases,
+	releasesSince,
 	selectNewerReleases,
 } from "../../modules/updates/release-feed";
 import { publishUpdatesChanged } from "../../modules/updates/update.events";
@@ -93,7 +94,11 @@ export async function getUpdateStatus(): Promise<UpdateStatus> {
 		development: isDevelopment(),
 		checkEnabled: env.NANAHOSHI_UPDATE_CHECK,
 		repository: env.NANAHOSHI_RELEASE_REPOSITORY,
-		check: state.check,
+		// The stored check may predate an update that installed some of these.
+		check: {
+			...state.check,
+			newer: releasesSince(state.check.newer, runningRelease()),
+		},
 		preferences: state.preferences,
 		schedule: state.schedule,
 		updater: state.updater,

@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { fetchReleases, selectNewerReleases } from "../release-feed";
+import {
+	fetchReleases,
+	releasesSince,
+	selectNewerReleases,
+} from "../release-feed";
 
 const release = (tag: string, extra: Record<string, unknown> = {}) => ({
 	tag_name: tag,
@@ -36,6 +40,15 @@ describe("selectNewerReleases", () => {
 
 	test("is empty when the running release is the newest", () => {
 		expect(selectNewerReleases(raw, "v1.3.0").newer).toEqual([]);
+	});
+
+	test("a list read before an update drops what the update installed", () => {
+		const { newer } = selectNewerReleases(raw, "v1.1.0");
+		expect(releasesSince(newer, "v1.2.0").map((r) => r.version)).toEqual([
+			"v1.3.0",
+		]);
+		expect(releasesSince(newer, "v1.3.0")).toEqual([]);
+		expect(releasesSince(newer, "development")).toEqual([]);
 	});
 
 	test("rejects a response that isn't a list", () => {
