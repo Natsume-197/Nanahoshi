@@ -19,7 +19,7 @@
     },
     "apps/mobile": {
       "name": "mobile",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@better-auth/expo": "1.7.5",
         "@expo/ui": "~57.0.20",

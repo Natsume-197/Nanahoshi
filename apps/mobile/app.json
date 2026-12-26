@@ -2,7 +2,7 @@
 	"expo": {
 		"name": "Nanahoshi",
 		"slug": "nanahoshi",
-		"version": "0.1.0",
+		"version": "0.2.0",
 		"orientation": "portrait",
 		"icon": "./assets/images/icon.png",
 		"scheme": "nanahoshi",
@@ -13,7 +13,7 @@
 		},
 		"android": {
 			"package": "app.nanahoshi.mobile",
-			"versionCode": 1,
+			"versionCode": 2,
 			"adaptiveIcon": {
 				"backgroundColor": "#19191a",
 				"foregroundImage": "./assets/images/adaptive-icon.png"
