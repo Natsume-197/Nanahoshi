@@ -1,6 +1,6 @@
 import { db } from "@nanahoshi/db";
 import { userSettings } from "@nanahoshi/db/schema/general";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 
 export class UserSettingsRepository {
 	async get(
@@ -41,7 +41,9 @@ export class UserSettingsRepository {
 					and(
 						eq(userSettings.userId, userId),
 						eq(userSettings.key, key),
-						eq(userSettings.updatedAt, expectedUpdatedAt),
+						// PostgreSQL dates a new row to the microsecond, and a client
+						// only ever sees milliseconds: compared whole, they never match.
+						sql`date_trunc('milliseconds', ${userSettings.updatedAt}) = ${sql.param(expectedUpdatedAt, userSettings.updatedAt)}`,
 					),
 				)
 				.returning({ updatedAt: userSettings.updatedAt });
