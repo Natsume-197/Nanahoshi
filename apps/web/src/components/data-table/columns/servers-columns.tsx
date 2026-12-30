@@ -13,6 +13,7 @@ import {
 	DataTableColumnHeader,
 	defineTableFeatures,
 } from "@/components/data-table";
+import { m } from "@/paraglide/messages";
 import { getErrorMessage } from "@/utils/format";
 import { orpc, queryClient } from "@/utils/orpc";
 
@@ -36,7 +37,7 @@ const helper = createColumnHelper<typeof serversTableFeatures, Server>();
 export const serversColumns = helper.columns([
 	helper.accessor("name", {
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Name" />
+			<DataTableColumnHeader column={column} title={m["settings.org.name"]()} />
 		),
 		cell: ({ row, table }) => {
 			const onSelectOrg = table.options.meta?.onSelectOrg;
@@ -56,7 +57,7 @@ export const serversColumns = helper.columns([
 	}),
 	helper.accessor("slug", {
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Slug" />
+			<DataTableColumnHeader column={column} title={m["settings.org.slug"]()} />
 		),
 		cell: ({ row }) => (
 			<span className="font-mono text-muted-foreground">
@@ -77,10 +78,10 @@ function OrgActionsCell({ org }: { org: Server }) {
 			queryClient.invalidateQueries({
 				queryKey: orpc.admin.listServers.queryOptions().queryKey,
 			});
-			toast.success("Server deleted");
+			toast.success(m["server_admin.deleted"]());
 		},
 		onError: (err) =>
-			toast.error(getErrorMessage(err, "Failed to delete server")),
+			toast.error(getErrorMessage(err, m["server_admin.delete_error"]())),
 	});
 
 	return (
@@ -93,7 +94,7 @@ function OrgActionsCell({ org }: { org: Server }) {
 						disabled={deleteMutation.isPending}
 					>
 						<DotsThree />
-						<span className="sr-only">Actions</span>
+						<span className="sr-only">{m["settings.members.actions"]()}</span>
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="end">
@@ -102,7 +103,7 @@ function OrgActionsCell({ org }: { org: Server }) {
 						onClick={() => deleteMutation.mutate({ orgId: org.id })}
 					>
 						<Trash />
-						Delete
+						{m["common.delete"]()}
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>

@@ -1125,6 +1125,26 @@
 		]
 	},
 	"catalog_pages": {
+		"search_authors": "著者を検索…",
+		"search_narrators": "朗読者を検索…",
+		"search_series": "シリーズを検索…",
+		"no_authors": "著者が見つかりません",
+		"no_narrators": "朗読者が見つかりません",
+		"no_series": "シリーズが見つかりません",
+		"authors_hint": "本のメタデータを取得すると、ここに著者が表示されます。",
+		"audio_hint": "オーディオブックのメタデータを取得すると、ここに朗読者が表示されます。",
+		"series_hint": "本のメタデータを取得すると、ここにシリーズが表示されます。",
+		"audio_series_hint": "オーディオブックのメタデータを取得すると、ここにシリーズが表示されます。",
+		"paired_hint": "同じ巻の電子書籍とオーディオブックのペアが確定すると、ここにシリーズが表示されます。",
+		"paired_count": "全{count}巻中{paired}巻がペア設定済み",
+		"most_works": "作品数順",
+		"most_books": "書籍数順",
+		"most_audio": "オーディオブック数順",
+		"filter_series": "形式でシリーズを絞り込む",
+		"author_count": "{count}人の著者",
+		"narrator_count": "{count}人の朗読者",
+		"series_count": "{count}シリーズ",
+		"work_count": "{count}作品",
 		"publishers": "出版社",
 		"genres": "ジャンル",
 		"tags": "タグ",
@@ -1952,6 +1972,25 @@
 		"player_go_to_series": "シリーズへ",
 		"player_playback_title": "再生"
 	},
+	"server_admin": {
+		"description": "システム内のすべてのサーバーを管理します",
+		"filter_name": "サーバー名で絞り込む…",
+		"filter_member": "名前で絞り込む…",
+		"empty": "サーバーはまだありません。",
+		"not_found": "サーバーが見つかりません",
+		"missing": "このサーバーは削除された可能性があります。",
+		"deleted": "サーバーを削除しました",
+		"delete_error": "サーバーを削除できませんでした",
+		"role_updated": "メンバーの役割を変更しました",
+		"role_error": "メンバーの役割を変更できませんでした",
+		"make_admin": "管理者にする",
+		"make_member": "メンバーにする",
+		"table_search": "検索…",
+		"table_empty": "該当する項目がありません。",
+		"table_page": "{page} / {total} ページ",
+		"table_previous": "前のページ",
+		"table_next": "次のページ"
+	},
 	"server": {
 		"list_label": "サーバー",
 		"select": "サーバーを選択",
@@ -2279,6 +2318,9 @@
 		"apply_failed": "選択した一致を適用できませんでした"
 	},
 	"user_profile": {
+		"tab_overview": "概要",
+		"tab_books": "書籍一覧",
+		"tab_audiobooks": "オーディオブック一覧",
 		"edit_profile": "プロフィールを編集"
 	},
 	"recs": {

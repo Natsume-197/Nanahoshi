@@ -30,7 +30,7 @@ export function AdminServers({
 							{m["settings.nav.servers"]()}
 						</h2>
 						<p className="text-muted-foreground text-sm">
-							Manage all servers in the system
+							{m["server_admin.description"]()}
 						</p>
 					</div>
 					<CreateServerButton />
@@ -42,8 +42,8 @@ export function AdminServers({
 					data={servers ?? []}
 					isLoading={isLoading}
 					searchColumn="name"
-					searchPlaceholder="Filter by name..."
-					emptyState={{ description: "No servers yet." }}
+					searchPlaceholder={m["server_admin.filter_name"]()}
+					emptyState={{ description: m["server_admin.empty"]() }}
 					meta={onSelectOrg ? { onSelectOrg } : undefined}
 				/>
 			</section>

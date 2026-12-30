@@ -15,6 +15,7 @@ import {
 	DataTableColumnHeader,
 	defineTableFeatures,
 } from "@/components/data-table";
+import { m } from "@/paraglide/messages";
 import { getErrorMessage } from "@/utils/format";
 import { orpc, queryClient } from "@/utils/orpc";
 
@@ -40,7 +41,10 @@ export const orgMembersColumns = helper.columns([
 	helper.accessor((row) => row.userName, {
 		id: "member",
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Member" />
+			<DataTableColumnHeader
+				column={column}
+				title={m["settings.members.member"]()}
+			/>
 		),
 		cell: ({ row }) => {
 			const { userName, userEmail } = row.original;
@@ -59,7 +63,10 @@ export const orgMembersColumns = helper.columns([
 	}),
 	helper.accessor("role", {
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Role" />
+			<DataTableColumnHeader
+				column={column}
+				title={m["settings.users.role"]()}
+			/>
 		),
 		cell: ({ row }) => {
 			const role = row.original.role;
@@ -73,7 +80,13 @@ export const orgMembersColumns = helper.columns([
 								: "outline"
 					}
 				>
-					<span className="capitalize">{role}</span>
+					{role === "owner"
+						? m["settings.members.owner"]()
+						: role === "admin"
+							? m["settings.invitations.admin"]()
+							: role === "member"
+								? m["settings.members.member"]()
+								: role}
 				</Badge>
 			);
 		},
@@ -108,20 +121,20 @@ function OrgMemberActionsCell({
 		...orpc.admin.removeMember.mutationOptions(),
 		onSuccess: () => {
 			invalidate();
-			toast.success("Member removed");
+			toast.success(m["settings.members.removed"]());
 		},
 		onError: (err) =>
-			toast.error(getErrorMessage(err, "Failed to remove member")),
+			toast.error(getErrorMessage(err, m["settings.members.remove_failed"]())),
 	});
 
 	const updateRoleMutation = useMutation({
 		...orpc.admin.updateMemberRole.mutationOptions(),
 		onSuccess: () => {
 			invalidate();
-			toast.success("Member role updated");
+			toast.success(m["server_admin.role_updated"]());
 		},
 		onError: (err) =>
-			toast.error(getErrorMessage(err, "Failed to update member role")),
+			toast.error(getErrorMessage(err, m["server_admin.role_error"]())),
 	});
 
 	const isPending = removeMutation.isPending || updateRoleMutation.isPending;
@@ -132,7 +145,7 @@ function OrgMemberActionsCell({
 				<DropdownMenuTrigger asChild>
 					<Button variant="ghost" size="icon-sm" disabled={isPending}>
 						<DotsThree />
-						<span className="sr-only">Actions</span>
+						<span className="sr-only">{m["settings.members.actions"]()}</span>
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="end">
@@ -145,7 +158,7 @@ function OrgMemberActionsCell({
 								})
 							}
 						>
-							Make Owner
+							{m["settings.members.make_owner"]()}
 						</DropdownMenuItem>
 					)}
 					{member.role !== "admin" && (
@@ -157,7 +170,7 @@ function OrgMemberActionsCell({
 								})
 							}
 						>
-							Make Admin
+							{m["server_admin.make_admin"]()}
 						</DropdownMenuItem>
 					)}
 					{member.role !== "member" && (
@@ -169,7 +182,7 @@ function OrgMemberActionsCell({
 								})
 							}
 						>
-							Make Member
+							{m["server_admin.make_member"]()}
 						</DropdownMenuItem>
 					)}
 					<DropdownMenuSeparator />
@@ -178,7 +191,7 @@ function OrgMemberActionsCell({
 						onClick={() => removeMutation.mutate({ memberId: member.id })}
 					>
 						<UserMinus />
-						Remove
+						{m["settings.members.remove"]()}
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>

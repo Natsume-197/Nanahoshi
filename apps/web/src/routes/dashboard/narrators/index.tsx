@@ -12,6 +12,7 @@ import { VirtualizedCardGrid } from "@/components/shared/virtualized-card-grid";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useUiSnapshotState } from "@/hooks/use-ui-snapshot-state";
 import { PAGE_SHELL } from "@/lib/page-layout";
+import { m } from "@/paraglide/messages";
 import { BOOK_GRID_CLASS } from "@/utils/covers";
 import { orpc } from "@/utils/orpc";
 
@@ -23,13 +24,7 @@ const SKELETON_KEYS = Array.from(
 
 type SortMode = "name" | "books";
 
-const SORT_OPTIONS: readonly SortOption<SortMode>[] = [
-	{ value: "name", label: "Name" },
-	{ value: "books", label: "Most audiobooks" },
-];
-
-const audiobookCount = (count: number) =>
-	`${count} ${count === 1 ? "audiobook" : "audiobooks"}`;
+const audiobookCount = (count: number) => m["media.audiobook_count"]({ count });
 
 const NARRATOR_CARD_ROW_ESTIMATE = ({ columnWidth }: { columnWidth: number }) =>
 	Math.ceil(columnWidth + 64);
@@ -44,6 +39,10 @@ export const Route = createFileRoute("/dashboard/narrators/")({
 });
 
 function NarratorsPage() {
+	const sortOptions: readonly SortOption<SortMode>[] = [
+		{ value: "name", label: m["auth.name"]() },
+		{ value: "books", label: m["catalog_pages.most_audio"]() },
+	];
 	const [sort, setSort] = useUiSnapshotState<SortMode>(
 		"narrators-sort",
 		"name",
@@ -84,11 +83,11 @@ function NarratorsPage() {
 	return (
 		<div className={cn(PAGE_SHELL, "space-y-6")}>
 			<CollectionToolbar
-				title="Narrators"
+				title={m["nav.narrators"]()}
 				loading={isFetching && !isLoading && !isFetchingNextPage}
 				subtitle={
 					!isLoading && !isSearching && narratorsList.length > 0 && total
-						? `${total} narrators`
+						? m["catalog_pages.narrator_count"]({ count: total })
 						: undefined
 				}
 				actions={
@@ -97,15 +96,15 @@ function NarratorsPage() {
 							<CollectionSearch
 								value={search}
 								onChange={setSearch}
-								placeholder="Search narrators…"
-								ariaLabel="Search narrators"
+								placeholder={m["catalog_pages.search_narrators"]()}
+								ariaLabel={m["catalog_pages.search_narrators"]()}
 							/>
 							{!isSearching && narratorsList.length > 0 && (
 								<SortSelect
 									value={sort}
 									onChange={setSort}
-									options={SORT_OPTIONS}
-									ariaLabel="Sort narrators"
+									options={sortOptions}
+									ariaLabel={m["common.sort"]()}
 								/>
 							)}
 						</>
@@ -126,11 +125,15 @@ function NarratorsPage() {
 
 			{!isLoading && narratorsList.length === 0 && (
 				<EmptyState
-					title={isSearching ? "No matches" : "No narrators found"}
+					title={
+						isSearching
+							? m["catalog_pages.no_matches"]()
+							: m["catalog_pages.no_narrators"]()
+					}
 					description={
 						isSearching
-							? `No narrators match “${query}”.`
-							: "Narrators will appear here once your audiobooks are enriched with metadata."
+							? m["catalog_pages.no_query_matches"]({ query })
+							: m["catalog_pages.audio_hint"]()
 					}
 				/>
 			)}

@@ -7,6 +7,7 @@ import {
 import en from "./whats-new/en.json";
 import es from "./whats-new/es.json";
 import ja from "./whats-new/ja.json";
+import ru from "./whats-new/ru.json";
 
 const entry = (version: string): WhatsNewEntry => ({
 	version,
@@ -72,5 +73,6 @@ describe("bundled notes", () => {
 			}));
 		expect(shape(es as WhatsNewEntry[])).toEqual(shape(en as WhatsNewEntry[]));
 		expect(shape(ja as WhatsNewEntry[])).toEqual(shape(en as WhatsNewEntry[]));
+		expect(shape(ru as WhatsNewEntry[])).toEqual(shape(en as WhatsNewEntry[]));
 	});
 });

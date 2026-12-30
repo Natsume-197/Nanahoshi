@@ -6,6 +6,7 @@ import { getLocale } from "@/paraglide/runtime";
 import en from "./whats-new/en.json";
 import es from "./whats-new/es.json";
 import ja from "./whats-new/ja.json";
+import ru from "./whats-new/ru.json";
 
 // Post-update notes, bundled with the app: reading them sends nothing and
 // needs no network. Each release that has something to say gets an entry in
@@ -24,6 +25,7 @@ const CATALOGS: Record<string, WhatsNewEntry[]> = {
 	en: en as WhatsNewEntry[],
 	es: es as WhatsNewEntry[],
 	ja: ja as WhatsNewEntry[],
+	ru: ru as WhatsNewEntry[],
 };
 
 export function whatsNewCatalog(locale = getLocale()): WhatsNewEntry[] {

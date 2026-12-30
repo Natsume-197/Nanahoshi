@@ -7,6 +7,7 @@ import {
 	orgMembersColumns,
 	orgMembersTableFeatures,
 } from "@/components/data-table/columns/org-members-columns";
+import { m } from "@/paraglide/messages";
 import { orpc } from "@/utils/orpc";
 
 export function ServerDetailView({
@@ -42,10 +43,10 @@ export function ServerDetailView({
 					) : (
 						<>
 							<h2 className="font-bold text-xl tracking-tight">
-								Server not found
+								{m["server_admin.not_found"]()}
 							</h2>
 							<p className="text-muted-foreground text-sm">
-								This server may have been deleted.
+								{m["server_admin.missing"]()}
 							</p>
 						</>
 					)}
@@ -55,10 +56,11 @@ export function ServerDetailView({
 			{(isLoading || data) && (
 				<div className="space-y-4">
 					<div>
-						<h3 className="font-semibold text-base">Members</h3>
+						<h3 className="font-semibold text-base">
+							{m["settings.org.members"]()}
+						</h3>
 						<p className="text-muted-foreground text-sm">
-							{data?.members?.length ?? 0} member
-							{data?.members?.length !== 1 ? "s" : ""} in this server
+							{m["invite.member_count"]({ count: data?.members?.length ?? 0 })}
 						</p>
 					</div>
 
@@ -68,8 +70,8 @@ export function ServerDetailView({
 						data={data?.members ?? []}
 						isLoading={isLoading}
 						searchColumn="member"
-						searchPlaceholder="Filter by name..."
-						emptyState={{ description: "No members in this server." }}
+						searchPlaceholder={m["server_admin.filter_member"]()}
+						emptyState={{ description: m["settings.members.empty"]() }}
 						meta={{ orgId }}
 					/>
 				</div>

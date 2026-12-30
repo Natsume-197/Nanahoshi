@@ -34,12 +34,6 @@ type Facet = "genres" | "tags";
 
 type Format = "all" | "ebook" | "audiobook";
 
-const SORT_OPTIONS: readonly SortOption<SortMode>[] = [
-	{ value: "name", label: m["common.title"]() },
-	{ value: "books", label: m["nav.books"]() },
-	{ value: "recent", label: m["library_page.sort_recently_added"]() },
-];
-
 export const Route = createFileRoute("/dashboard/genres/")({
 	component: GenresPage,
 	beforeLoad: ({ context }) => {
@@ -50,6 +44,11 @@ export const Route = createFileRoute("/dashboard/genres/")({
 });
 
 function GenresPage() {
+	const sortOptions: readonly SortOption<SortMode>[] = [
+		{ value: "name", label: m["common.title"]() },
+		{ value: "books", label: m["nav.books"]() },
+		{ value: "recent", label: m["library_page.sort_recently_added"]() },
+	];
 	const [facet, setFacet] = useUiSnapshotState<Facet>("genres-facet", "genres");
 	const [format, setFormat] = useUiSnapshotState<Format>(
 		"genres-format",
@@ -173,8 +172,8 @@ function GenresPage() {
 				<FilterSelect
 					value={sort}
 					onChange={(v) => setSort(v as SortMode)}
-					options={SORT_OPTIONS}
-					ariaLabel={isTags ? "Sort tags" : "Sort genres"}
+					options={sortOptions}
+					ariaLabel={m["common.sort"]()}
 				/>
 			</FilterField>
 		</FilterBar>
@@ -205,7 +204,7 @@ function GenresPage() {
 			query={query}
 			sort={sort}
 			onSortChange={setSort}
-			sortOptions={SORT_OPTIONS}
+			sortOptions={sortOptions}
 			sortAriaLabel={m["common.sort"]()}
 			filterBar={filterBar}
 			items={entities}

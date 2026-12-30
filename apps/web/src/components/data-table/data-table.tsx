@@ -19,6 +19,7 @@ import {
 } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import type { DataTableFeatures } from "@/components/data-table/table-features";
+import { m } from "@/paraglide/messages";
 
 interface DataTableProps<
 	TFeatures extends DataTableFeatures,
@@ -105,7 +106,9 @@ function DataTable<TFeatures extends DataTableFeatures, TData extends RowData>({
 				<div className="flex items-center gap-2">
 					{searchColumn && (
 						<Input
-							placeholder={searchPlaceholder ?? "Search..."}
+							placeholder={
+								searchPlaceholder ?? m["server_admin.table_search"]()
+							}
 							value={searchValue}
 							onChange={(e) =>
 								table.getColumn(searchColumn)?.setFilterValue(e.target.value)
@@ -207,7 +210,9 @@ function DataTable<TFeatures extends DataTableFeatures, TData extends RowData>({
 											)}
 										</div>
 									) : (
-										<span className="text-muted-foreground">No results.</span>
+										<span className="text-muted-foreground">
+											{m["server_admin.table_empty"]()}
+										</span>
 									)}
 								</TableCell>
 							</TableRow>
@@ -222,13 +227,19 @@ function DataTable<TFeatures extends DataTableFeatures, TData extends RowData>({
 						{paginationLabels?.page(
 							table.state.pagination.pageIndex + 1,
 							pageCount,
-						) ?? `Page ${table.state.pagination.pageIndex + 1} of ${pageCount}`}
+						) ??
+							m["server_admin.table_page"]({
+								page: table.state.pagination.pageIndex + 1,
+								total: pageCount,
+							})}
 					</p>
 					<div className="flex items-center gap-1">
 						<Button
 							variant="outline"
 							size="icon-sm"
-							aria-label={paginationLabels?.previous ?? "Previous page"}
+							aria-label={
+								paginationLabels?.previous ?? m["server_admin.table_previous"]()
+							}
 							onClick={() => table.previousPage()}
 							disabled={!table.getCanPreviousPage()}
 						>
@@ -237,7 +248,9 @@ function DataTable<TFeatures extends DataTableFeatures, TData extends RowData>({
 						<Button
 							variant="outline"
 							size="icon-sm"
-							aria-label={paginationLabels?.next ?? "Next page"}
+							aria-label={
+								paginationLabels?.next ?? m["server_admin.table_next"]()
+							}
 							onClick={() => table.nextPage()}
 							disabled={!table.getCanNextPage()}
 						>
