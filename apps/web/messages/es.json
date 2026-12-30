@@ -1140,6 +1140,62 @@
 		]
 	},
 	"catalog_pages": {
+		"search_authors": "Buscar autores…",
+		"search_narrators": "Buscar narradores…",
+		"search_series": "Buscar series…",
+		"no_authors": "No se encontraron autores",
+		"no_narrators": "No se encontraron narradores",
+		"no_series": "No se encontraron series",
+		"authors_hint": "Los autores aparecerán aquí cuando se añadan metadatos a tus libros.",
+		"audio_hint": "Los narradores aparecerán aquí cuando se añadan metadatos a tus audiolibros.",
+		"series_hint": "Las series aparecerán aquí cuando se añadan metadatos a tus libros.",
+		"audio_series_hint": "Las series aparecerán aquí cuando se añadan metadatos a tus audiolibros.",
+		"paired_hint": "Las series aparecerán aquí cuando se confirme que un volumen tiene un libro electrónico y un audiolibro vinculados.",
+		"paired_count": "Volúmenes vinculados: {paired} de {count}",
+		"most_works": "Más obras",
+		"most_books": "Más libros",
+		"most_audio": "Más audiolibros",
+		"filter_series": "Filtrar series por formato",
+		"author_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} autor",
+					"countPlural=other": "{count} autores"
+				}
+			}
+		],
+		"narrator_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} narrador",
+					"countPlural=other": "{count} narradores"
+				}
+			}
+		],
+		"series_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} serie",
+					"countPlural=other": "{count} series"
+				}
+			}
+		],
+		"work_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} obra",
+					"countPlural=other": "{count} obras"
+				}
+			}
+		],
 		"publishers": "Editoriales",
 		"genres": "Géneros",
 		"tags": "Etiquetas",
@@ -1989,6 +2045,25 @@
 		"player_go_to_series": "Ir a la serie",
 		"player_playback_title": "Reproducción"
 	},
+	"server_admin": {
+		"description": "Gestiona todos los servidores del sistema",
+		"filter_name": "Filtrar por nombre…",
+		"filter_member": "Filtrar por nombre…",
+		"empty": "Todavía no hay servidores.",
+		"not_found": "Servidor no encontrado",
+		"missing": "Es posible que se haya eliminado este servidor.",
+		"deleted": "Servidor eliminado",
+		"delete_error": "No se pudo eliminar el servidor",
+		"role_updated": "Rol del miembro actualizado",
+		"role_error": "No se pudo actualizar el rol del miembro",
+		"make_admin": "Nombrar administrador",
+		"make_member": "Convertir en miembro",
+		"table_search": "Buscar…",
+		"table_empty": "Sin resultados.",
+		"table_page": "Página {page} de {total}",
+		"table_previous": "Página anterior",
+		"table_next": "Página siguiente"
+	},
 	"server": {
 		"list_label": "Servidores",
 		"select": "Seleccionar servidor",
@@ -2316,6 +2391,9 @@
 		"apply_failed": "No se pudo aplicar la coincidencia seleccionada"
 	},
 	"user_profile": {
+		"tab_overview": "Resumen",
+		"tab_books": "Lista de libros",
+		"tab_audiobooks": "Lista de audiolibros",
 		"edit_profile": "Editar perfil"
 	},
 	"recs": {

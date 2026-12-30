@@ -21,6 +21,7 @@ import {
 import type { SortOption } from "@/components/shared/sort-select";
 import { useCollectionView } from "@/hooks/use-collection-view";
 import { useUiSnapshotState } from "@/hooks/use-ui-snapshot-state";
+import { m } from "@/paraglide/messages";
 import { coverPresets, getCoverFilename } from "@/utils/covers";
 import { orpc } from "@/utils/orpc";
 
@@ -46,15 +47,9 @@ type SeriesItem = {
 };
 
 const seriesCount = (count: number, isAudiobook: boolean) =>
-	`${count} ${
-		isAudiobook
-			? count === 1
-				? "audiobook"
-				: "audiobooks"
-			: count === 1
-				? "book"
-				: "books"
-	}`;
+	isAudiobook
+		? m["media.audiobook_count"]({ count })
+		: m["media.book_count"]({ count });
 
 export const Route = createFileRoute("/dashboard/series/")({
 	component: SeriesPage,
@@ -115,17 +110,17 @@ function SeriesPage() {
 	const formatOptions = useMemo<FilterOption[]>(() => {
 		const opts: FilterOption[] = [];
 		if (hasBooks || format === "books")
-			opts.push({ value: "books", label: "Books" });
+			opts.push({ value: "books", label: m["nav.books"]() });
 		if (hasAudiobooks || format === "audiobooks")
-			opts.push({ value: "audiobooks", label: "Audiobooks" });
-		opts.push({ value: "read-listen", label: "Read & Listen" });
+			opts.push({ value: "audiobooks", label: m["nav.audiobooks"]() });
+		opts.push({ value: "read-listen", label: m["nav.read_listen"]() });
 		// Keep Read & Listen available even when no pairs have been confirmed.
 		return hasBooks || hasAudiobooks
 			? opts
 			: [
-					{ value: "books", label: "Books" },
-					{ value: "audiobooks", label: "Audiobooks" },
-					{ value: "read-listen", label: "Read & Listen" },
+					{ value: "books", label: m["nav.books"]() },
+					{ value: "audiobooks", label: m["nav.audiobooks"]() },
+					{ value: "read-listen", label: m["nav.read_listen"]() },
 				];
 	}, [hasBooks, hasAudiobooks, format]);
 
@@ -136,9 +131,14 @@ function SeriesPage() {
 		});
 
 	const sortOptions: readonly SortOption<SortMode>[] = [
-		{ value: "name", label: "Title" },
-		{ value: "books", label: isAudiobook ? "Most audiobooks" : "Most books" },
-		{ value: "recent", label: "Recently added" },
+		{ value: "name", label: m["common.title"]() },
+		{
+			value: "books",
+			label: isAudiobook
+				? m["catalog_pages.most_audio"]()
+				: m["catalog_pages.most_books"](),
+		},
+		{ value: "recent", label: m["library_page.sort_recently_added"]() },
 	];
 
 	// Only the active format fetches its paginated listing.
@@ -239,7 +239,10 @@ function SeriesPage() {
 		<>
 			<span className="line-clamp-1 block">
 				{isReadListen
-					? `${s.pairedCount ?? 0} of ${s.count} volumes paired`
+					? m["catalog_pages.paired_count"]({
+							paired: s.pairedCount ?? 0,
+							count: s.count,
+						})
 					: seriesCount(s.count, isAudiobook)}
 			</span>
 			{s.author ? (
@@ -255,31 +258,34 @@ function SeriesPage() {
 
 	const filterBar = (
 		<FilterBar>
-			<FilterField label="Search" className="col-span-full lg:col-span-2">
+			<FilterField
+				label={m["library_page.search"]()}
+				className="col-span-full lg:col-span-2"
+			>
 				<CollectionSearch
 					value={search}
 					onChange={setSearch}
-					placeholder="Search series…"
-					ariaLabel="Search series"
+					placeholder={m["catalog_pages.search_series"]()}
+					ariaLabel={m["catalog_pages.search_series"]()}
 					className="sm:w-full"
 				/>
 			</FilterField>
 			{formatOptions.length > 1 ? (
-				<FilterField label="Format">
+				<FilterField label={m["media.format"]()}>
 					<FilterSelect
 						value={format}
 						onChange={(v) => setFormat(v as SeriesFormat)}
 						options={formatOptions}
-						ariaLabel="Filter series by format"
+						ariaLabel={m["catalog_pages.filter_series"]()}
 					/>
 				</FilterField>
 			) : null}
-			<FilterField label="Sort">
+			<FilterField label={m["common.sort"]()}>
 				<FilterSelect
 					value={sort}
 					onChange={(v) => setSort(v as SortMode)}
 					options={sortOptions}
-					ariaLabel="Sort series"
+					ariaLabel={m["common.sort"]()}
 				/>
 			</FilterField>
 		</FilterBar>
@@ -287,8 +293,10 @@ function SeriesPage() {
 
 	return (
 		<CollectionView
-			title="Series"
-			subtitle={total ? `${total} series` : undefined}
+			title={m["nav.series"]()}
+			subtitle={
+				total ? m["catalog_pages.series_count"]({ count: total }) : undefined
+			}
 			isLoading={isLoading}
 			isError={isError}
 			errorState={<QueryErrorState onRetry={() => void refetch()} />}
@@ -296,14 +304,14 @@ function SeriesPage() {
 			isFetchingNextPage={isFetchingNextPage}
 			search={search}
 			onSearchChange={setSearch}
-			searchPlaceholder="Search series…"
-			searchAriaLabel="Search series"
+			searchPlaceholder={m["catalog_pages.search_series"]()}
+			searchAriaLabel={m["catalog_pages.search_series"]()}
 			isSearching={isSearching}
 			query={query}
 			sort={sort}
 			onSortChange={setSort}
 			sortOptions={sortOptions}
-			sortAriaLabel="Sort series"
+			sortAriaLabel={m["common.sort"]()}
 			filterBar={filterBar}
 			items={seriesList}
 			getKey={(s) => s.uuid}
@@ -346,20 +354,20 @@ function SeriesPage() {
 			)}
 			emptyState={
 				<EmptyState
-					title="No series found"
+					title={m["catalog_pages.no_series"]()}
 					description={
 						isReadListen
-							? "Series will appear here when a volume has a confirmed ebook and audiobook pair."
+							? m["catalog_pages.paired_hint"]()
 							: isAudiobook
-								? "Series will appear here once your audiobooks are enriched with metadata."
-								: "Series will appear here once your books are enriched with metadata."
+								? m["catalog_pages.audio_series_hint"]()
+								: m["catalog_pages.series_hint"]()
 					}
 				/>
 			}
 			searchEmptyState={
 				<EmptyState
-					title="No matches"
-					description={`No series match “${query}”.`}
+					title={m["catalog_pages.no_matches"]()}
+					description={m["catalog_pages.no_query_matches"]({ query })}
 				/>
 			}
 		/>

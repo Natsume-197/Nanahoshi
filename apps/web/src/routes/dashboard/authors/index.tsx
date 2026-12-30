@@ -13,6 +13,7 @@ import { useDebounce } from "@/hooks/use-debounce";
 import { useUiSnapshotState } from "@/hooks/use-ui-snapshot-state";
 import { PAGE_SHELL } from "@/lib/page-layout";
 import { typesetProps } from "@/lib/text-lang";
+import { m } from "@/paraglide/messages";
 import { BOOK_GRID_CLASS } from "@/utils/covers";
 import { orpc } from "@/utils/orpc";
 
@@ -24,13 +25,7 @@ const SKELETON_KEYS = Array.from(
 
 type SortMode = "name" | "books";
 
-const SORT_OPTIONS: readonly SortOption<SortMode>[] = [
-	{ value: "name", label: "Name" },
-	{ value: "books", label: "Most works" },
-];
-
-const workCount = (count: number) =>
-	`${count} ${count === 1 ? "work" : "works"}`;
+const workCount = (count: number) => m["catalog_pages.work_count"]({ count });
 
 const AUTHOR_CARD_ROW_ESTIMATE = ({ columnWidth }: { columnWidth: number }) =>
 	Math.ceil(columnWidth + 64);
@@ -45,6 +40,10 @@ export const Route = createFileRoute("/dashboard/authors/")({
 });
 
 function AuthorsPage() {
+	const sortOptions: readonly SortOption<SortMode>[] = [
+		{ value: "name", label: m["auth.name"]() },
+		{ value: "books", label: m["catalog_pages.most_works"]() },
+	];
 	const [sort, setSort] = useUiSnapshotState<SortMode>("authors-sort", "name");
 	const [search, setSearch] = useUiSnapshotState("authors-search", "");
 	const query = useDebounce(search.trim(), 300);
@@ -82,11 +81,11 @@ function AuthorsPage() {
 	return (
 		<div className={cn(PAGE_SHELL, "space-y-6")}>
 			<CollectionToolbar
-				title="Authors"
+				title={m["nav.authors"]()}
 				loading={isFetching && !isLoading && !isFetchingNextPage}
 				subtitle={
 					!isLoading && !isSearching && authorsList.length > 0 && total
-						? `${total} authors`
+						? m["catalog_pages.author_count"]({ count: total })
 						: undefined
 				}
 				actions={
@@ -95,15 +94,15 @@ function AuthorsPage() {
 							<CollectionSearch
 								value={search}
 								onChange={setSearch}
-								placeholder="Search authors…"
-								ariaLabel="Search authors"
+								placeholder={m["catalog_pages.search_authors"]()}
+								ariaLabel={m["catalog_pages.search_authors"]()}
 							/>
 							{!isSearching && authorsList.length > 0 && (
 								<SortSelect
 									value={sort}
 									onChange={setSort}
-									options={SORT_OPTIONS}
-									ariaLabel="Sort authors"
+									options={sortOptions}
+									ariaLabel={m["common.sort"]()}
 								/>
 							)}
 						</>
@@ -124,11 +123,15 @@ function AuthorsPage() {
 
 			{!isLoading && authorsList.length === 0 && (
 				<EmptyState
-					title={isSearching ? "No matches" : "No authors found"}
+					title={
+						isSearching
+							? m["catalog_pages.no_matches"]()
+							: m["catalog_pages.no_authors"]()
+					}
 					description={
 						isSearching
-							? `No authors match “${query}”.`
-							: "Authors will appear here once your books are enriched with metadata."
+							? m["catalog_pages.no_query_matches"]({ query })
+							: m["catalog_pages.authors_hint"]()
 					}
 				/>
 			)}

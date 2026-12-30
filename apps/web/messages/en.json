@@ -1140,6 +1140,62 @@
 		]
 	},
 	"catalog_pages": {
+		"search_authors": "Search authors…",
+		"search_narrators": "Search narrators…",
+		"search_series": "Search series…",
+		"no_authors": "No authors found",
+		"no_narrators": "No narrators found",
+		"no_series": "No series found",
+		"authors_hint": "Authors will appear here once your books are enriched with metadata.",
+		"audio_hint": "Narrators will appear here once your audiobooks are enriched with metadata.",
+		"series_hint": "Series will appear here once your books are enriched with metadata.",
+		"audio_series_hint": "Series will appear here once your audiobooks are enriched with metadata.",
+		"paired_hint": "Series will appear here when a volume has a confirmed ebook and audiobook pair.",
+		"paired_count": "{paired} of {count} volumes paired",
+		"most_works": "Most works",
+		"most_books": "Most books",
+		"most_audio": "Most audiobooks",
+		"filter_series": "Filter series by format",
+		"author_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} author",
+					"countPlural=other": "{count} authors"
+				}
+			}
+		],
+		"narrator_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} narrator",
+					"countPlural=other": "{count} narrators"
+				}
+			}
+		],
+		"series_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} series",
+					"countPlural=other": "{count} series"
+				}
+			}
+		],
+		"work_count": [
+			{
+				"declarations": ["input count", "local countPlural = count: plural"],
+				"selectors": ["countPlural"],
+				"match": {
+					"countPlural=one": "{count} work",
+					"countPlural=other": "{count} works"
+				}
+			}
+		],
 		"publishers": "Publishers",
 		"genres": "Genres",
 		"tags": "Tags",
@@ -1989,6 +2045,25 @@
 		"player_go_to_series": "Go to series",
 		"player_playback_title": "Playback"
 	},
+	"server_admin": {
+		"description": "Manage all servers in the system",
+		"filter_name": "Filter by name...",
+		"filter_member": "Filter by name...",
+		"empty": "No servers yet.",
+		"not_found": "Server not found",
+		"missing": "This server may have been deleted.",
+		"deleted": "Server deleted",
+		"delete_error": "Failed to delete server",
+		"role_updated": "Member role updated",
+		"role_error": "Failed to update member role",
+		"make_admin": "Make Admin",
+		"make_member": "Make Member",
+		"table_search": "Search...",
+		"table_empty": "No results.",
+		"table_page": "Page {page} of {total}",
+		"table_previous": "Previous page",
+		"table_next": "Next page"
+	},
 	"server": {
 		"list_label": "Servers",
 		"select": "Select server",
@@ -2316,6 +2391,9 @@
 		"apply_failed": "Could not apply the selected match"
 	},
 	"user_profile": {
+		"tab_overview": "Overview",
+		"tab_books": "Book List",
+		"tab_audiobooks": "Audiobook List",
 		"edit_profile": "Edit profile"
 	},
 	"recs": {

@@ -11,6 +11,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 	en: "English",
 	es: "Español",
 	ja: "日本語",
+	ru: "Русский",
 };
 
 export function LanguageSettings() {

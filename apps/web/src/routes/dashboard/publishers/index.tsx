@@ -20,12 +20,6 @@ const PUBLISHER_CARD_ROW_ESTIMATE = createBookCardShellRowHeightEstimator();
 
 type SortMode = "name" | "books" | "recent";
 
-const SORT_OPTIONS: readonly SortOption<SortMode>[] = [
-	{ value: "name", label: "Name" },
-	{ value: "books", label: "Most books" },
-	{ value: "recent", label: "Recently added" },
-];
-
 const publisherBookCount = (count: number) => m["media.book_count"]({ count });
 
 export const Route = createFileRoute("/dashboard/publishers/")({
@@ -38,6 +32,11 @@ export const Route = createFileRoute("/dashboard/publishers/")({
 });
 
 function PublishersPage() {
+	const sortOptions: readonly SortOption<SortMode>[] = [
+		{ value: "name", label: m["library.name"]() },
+		{ value: "books", label: m["catalog_pages.most_books"]() },
+		{ value: "recent", label: m["library_page.sort_recently_added"]() },
+	];
 	const { sort, setSort, search, setSearch, query, isSearching } =
 		useCollectionView<SortMode>({
 			storageKey: "nh-publishers-view",
@@ -92,7 +91,7 @@ function PublishersPage() {
 			query={query}
 			sort={sort}
 			onSortChange={setSort}
-			sortOptions={SORT_OPTIONS}
+			sortOptions={sortOptions}
 			sortAriaLabel={m["common.sort"]()}
 			hideSortWhileSearching
 			items={publishersList}

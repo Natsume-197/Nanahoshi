@@ -326,7 +326,7 @@ function UserProfilePage() {
 								value="overview"
 								className={PROFILE_TAB_TRIGGER_CLASS}
 							>
-								Overview
+								{m["user_profile.tab_overview"]()}
 							</TabsTrigger>
 							<TabsTrigger
 								value="books"
@@ -334,8 +334,10 @@ function UserProfilePage() {
 								onPointerEnter={prefetchBooksTab}
 								onFocus={prefetchBooksTab}
 							>
-								<span className="sm:hidden">Books</span>
-								<span className="hidden sm:inline">Book List</span>
+								<span className="sm:hidden">{m["nav.books"]()}</span>
+								<span className="hidden sm:inline">
+									{m["user_profile.tab_books"]()}
+								</span>
 							</TabsTrigger>
 							<TabsTrigger
 								value="audiobooks"
@@ -343,8 +345,10 @@ function UserProfilePage() {
 								onPointerEnter={prefetchAudiobooksTab}
 								onFocus={prefetchAudiobooksTab}
 							>
-								<span className="sm:hidden">Audiobooks</span>
-								<span className="hidden sm:inline">Audiobook List</span>
+								<span className="sm:hidden">{m["nav.audiobooks"]()}</span>
+								<span className="hidden sm:inline">
+									{m["user_profile.tab_audiobooks"]()}
+								</span>
 							</TabsTrigger>
 						</TabsList>
 					</div>
